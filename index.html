@@ -104,19 +104,6 @@ width: 85%;
 height: auto;
 display: inline-block;
 }
-@keyframes oracleReveal {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .oracle36-card--revealed {
-      animation: oracleReveal 0.35s ease forwards;
-    }
 </style>
 </head>
 <body>
@@ -221,10 +208,19 @@ copy[j] = temp;
 return copy.slice(0, 3);
 }
 function startNewSpread() {
-drawnCards = drawUniqueThree(deck);
-revealedState = new Array(false, false, false);
-renderBoard();
-}
+      drawnCards = drawUniqueThree(deck);
+      revealedState = new Array(false, false, false);
+
+      // Preload the 3 drawn card images so flipping feels instantaneous
+      drawnCards.forEach(function (card) {
+        if (card.image) {
+          const preloadImg = new Image();
+          preloadImg.src = card.image;
+        }
+      });
+
+      renderBoard();
+    }
 function revealSingleCard(index) {
 if (revealedState[index]) return;
 revealedState[index] = true;
