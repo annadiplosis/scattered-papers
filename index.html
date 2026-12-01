@@ -33,7 +33,6 @@
       border: 1px solid #222;
       background: #222;
       color: #fff;
-      transition: opacity 0.2s ease;
     }
     .oracle36-btn:hover { opacity: 0.85; }
     .oracle36-btn--secondary {
@@ -61,7 +60,6 @@
       background: #fafafa;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .oracle36-card--facedown { cursor: pointer; }
     .oracle36-card--facedown:hover {
@@ -87,19 +85,19 @@
     .oracle36-card--revealed .oracle36-img { margin-bottom: 1rem; }
     .oracle36-back-fallback {
       width: 100%;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 9 / 16;
       border-radius: 6px;
-      background: linear-gradient(135deg, #2b2638 0%, #463d5c 100%);
-      border: 2px solid #c9b07a;
+      background: linear-gradient(135deg, #1c1c1c 0%, #333333 100%);
+      border: 2px solid #222;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #c9b07a;
+      color: #fff;
       gap: 0.5rem;
     }
     .oracle36-back-symbol { font-size: 1.6rem; letter-spacing: 0.2em; }
-    .oracle36-back-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+    .oracle36-back-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
     .oracle36-title { margin: 0 0 0.5rem; font-size: 1.15rem; }
     .oracle36-desc { margin: 0; font-size: 0.95rem; line-height: 1.55; white-space: pre-line; }
   </style>
@@ -116,147 +114,143 @@
 
   <script>
   (function () {
-    // 1. CUSTOM CARD BACK IMAGE URL (Applies to all 3 face-down cards)
-    const cardBackImage = "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/00-revers.png";
+    // 1. CUSTOM CARD BACK IMAGE URL (Paste your card back URL inside the quotes below)
+    const cardBackImage = "";
 
     // 2. CUSTOMIZE YOUR 3 SPREAD POSITIONS
     const positions = [
-      “Card 1”,
-      “Card 2”,
-      “Card 3”
+      "Past / Root",
+      "Present / Energy",
+      "Guidance / Next Step"
     ];
 
     // 3. CUSTOMIZE ALL 36 CARDS BELOW
     const deck = [
-      { title: “1 FISH”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/01-fish.png", description: "Description for Card 01." },
-      { title: “2 FLIES”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/02-flies.png", description: "Description for Card 02." },
-      { title: "3 NOTEBOOKS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/03-notebooks.png", description: "Description for Card 03." },
-      { title: "4 LAMPS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/04-lamps.png", description: "Description for Card 04." },
-      { title: "5 TOMATOES”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/05-tomatoes.png", description: "Description for Card 05." },
-      { title: "6 DAGGERS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/06-daggers.png", description: "Description for Card 06." },
-      { title: "7 GLOVES”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/07-gloves.png", description: "Description for Card 07." },
-      { title: "8 COFFEE POTS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/08-coffee-pots.png", description: "Description for Card 08." },
-      { title: "9 APPARATUSES”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/09-apparatuses.png", description: "Description for Card 09." },
-      { title: "10 PATTERNS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/10-patterns.png", description: "Description for Card 10." },
-      { title: "11 BIRDS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/11-birds.png", description: "Description for Card 11." },
-      { title: "12 CLOCKS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/12-clocks.png", description: "Description for Card 12." },
-      { title: “SUPERSTITION”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/13-superstition.png", description: "Description for Card 13." },
-      { title: “MUSIC”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/14-music.png", description: "Description for Card 14." },
-      { title: “SHRINKING”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/15-shrinking_v2.png", description: "Description for Card 15." },
-      { title: “UNWILLING RESURRECTION”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/16-unwilling-resurrection.png", description: "Description for Card 16." },
-      { title: “BLOOD AND GLASS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/17-blood-and-glass.png", description: "Description for Card 17." },
-      { title: “THE ANATOMY MODEL”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/18-the-anatomy-model.png", description: "Description for Card 18." },
-      { title: “THE FEAST”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/19-the-feast.png", description: "Description for Card 19." },
-      { title: “THE DOLLHOUSE”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/20-the-dollhouse.png", description: "Description for Card 20." },
-      { title: “THE DOOR”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/21-the-door.png", description: "Description for Card 21." },
-      { title: “THE MESSAGE”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/22-the-message.png", description: "Description for Card 22." },
-      { title: “THE SPIRAL”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/23-the-spiral.png", description: "Description for Card 23." },
-      { title: “THE HAUNTED GARDEN”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/24-the-haunted-garden.png", description: "Description for Card 24." },
-      { title: “THE “STRANGER IN THE WOODS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/25-the-stranger-in-the-woods.png", description: "Description for Card 25." },
-      { title: “THE MAGICIAN’S ASSISTANT”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/26-the-magicians-assistant.png", description: "Description for Card 26." },
-      { title: “THE BIGGEST DOG IN TOWN”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/27-the-biggest-dog-in-town.png", description: "Description for Card 27." },
-      { title: “THE ASTRONAUTS”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/28-the-astronauts.png", description: "Description for Card 28." },
-      { title: “THE PASSENGER”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/29-the-passenger.png", description: "Description for Card 29." },
-      { title: “THE DANCER”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/30-the-dancer.png", description: "Description for Card 30." },
-      { title: “THE SEEKER”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/31-the-seeker.png", description: "Description for Card 31." },
-      { title: “THE WATCHER”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/32-the-watcher.png", description: "Description for Card 32." },
-      { title: “THE CEPHALOPHORE”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/33-the-cephalophore.png", description: "Description for Card 33." },
-      { title: “THE COWARD”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/34-the-coward.png", description: "Description for Card 34." },
-      { title: “THE MAD KING, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/35-the-mad-king.png", description: "Description for Card 35." },
-      { title: “THE MAKER”, image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/36-the-maker.png", description: "Description for Card 36." }
-    ];
-
-    const grid = document.getElementById("oracle36-grid");
-    const revealAllBtn = document.getElementById("oracle36-reveal-all");
-    const resetBtn = document.getElementById("oracle36-reset");
-
-    let drawnCards = [];
-    let revealedState = [false, false, false];
-
-    function drawUniqueThree(cards) {
-      const copy = cards.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy.slice(0, 3);
-    }
-
-    function startNewSpread() {
-      drawnCards = drawUniqueThree(deck);
-      revealedState = [false, false, false];
-      renderBoard();
-    }
-
-    function revealSingleCard(index) {
-      if (revealedState[index]) return;
-      revealedState[index] = true;
-      renderBoard();
-    }
-
-    function revealAllCards() {
-      revealedState = [true, true, true];
-      renderBoard();
-    }
-
-    function createFallbackBack() {
-      const fallback = document.createElement("div");
-      fallback.className = "oracle36-back-fallback";
-      fallback.innerHTML = '<div class="oracle36-back-symbol">✦ ✧ ✦</div><div class="oracle36-back-label">Click to Reveal</div>';
-      return fallback;
-    }
-
-    function renderBoard() {
-      grid.innerHTML = "";
-
-      drawnCards.forEach(function (card, index) {
-        const isRevealed = revealedState[index];
-        const article = document.createElement("article");
-        article.className = "oracle36-card " + (isRevealed ? "oracle36-card--revealed" : "oracle36-card--facedown");
-
-        const pos = document.createElement("div");
-        pos.className = "oracle36-pos";
-        pos.textContent = positions[index] || "Card " + (index + 1);
-        article.appendChild(pos);
-
-        if (!isRevealed) {
-          article.setAttribute("role", "button");
-          article.setAttribute("tabindex", "0");
-          article.addEventListener("click", function () { revealSingleCard(index); });
-          article.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              revealSingleCard(index);
-            }
-          });
-
-          if (cardBackImage) {
-            const backImg = document.createElement("img");
-            backImg.className = "oracle36-img";
-            backImg.src = cardBackImage;
-            backImg.alt = "Face-down oracle card";
-            backImg.onerror = function () { backImg.replaceWith(createFallbackBack()); };
-            article.appendChild(backImg);
-          } else {
-            article.appendChild(createFallbackBack());
-          }
-        } else {
-          if (card.image) {
-            const img = document.createElement("img");
-            img.className = "oracle36-img";
-            img.src = card.image;
-            img.alt = card.title;
-            article.appendChild(img);
-          }
-
-          const title = document.createElement("h3");
-          title.className = "oracle36-title";
-          title.textContent = card.title;
-          article.appendChild(title);
-
-          const desc = document.createElement("p");
-          desc.className = "oracle36-desc";
-          desc.textContent = card.description;
-          article.appendChild(desc);
-        }
-
+      { title: "1 FISH", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/01-fish.png", description: "Description for Card 01." },
+      { title: "2 FLIES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/02-flies.png", description: "Description for Card 02." },
+      { title: "3 NOTEBOOKS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/03-notebooks.png", description: "Description for Card 03." },
+      { title: "4 LAMPS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/04-lamps.png", description: "Description for Card 04." },
+      { title: "5 TOMATOES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/05-tomatoes.png", description: "Description for Card 05." },
+      { title: "6 DAGGERS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/06-daggers.png", description: "Description for Card 06." },
+      { title: "7 GLOVES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/07-gloves.png", description: "Description for Card 07." },
+      { title: "8 COFFEE POTS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/08-coffee-pots.png", description: "Description for Card 08." },
+      { title: "9 APPARATUSES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/09-apparatuses.png", description: "Description for Card 09." },
+      { title: "10 PATTERNS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/10-patterns.png", description: "Description for Card 10." },
+      { title: "11 BIRDS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/11-birds.png", description: "Description for Card 11." },
+      { title: "12 CLOCKS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/12-clocks.png", description: "Description for Card 12." },
+      { title: "SUPERSTITION", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/13-superstition.png", description: "Description for Card 13." },
+      { title: "MUSIC", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/14-music.png", description: "Description for Card 14." },
+      { title: "SHRINKING", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/15-shrinking_v2.png", description: "Description for Card 15." },
+      { title: "UNWILLING RESURRECTION", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/16-unwilling-resurrection.png", description: "Description for Card 16." },
+      { title: "BLOOD AND GLASS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/17-blood-and-glass.png", description: "Description for Card 17." },
+      { title: "THE ANATOMY MODEL", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/18-the-anatomy-model.png", description: "Description for Card 18." },
+      { title: "THE FEAST", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/19-the-feast.png", description: "Description for Card 19." },
+      { title: "THE DOLLHOUSE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/20-the-dollhouse.png", description: "Description for Card 20." },
+      { title: "THE DOOR", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/21-the-door.png", description: "Description for Card 21." },
+      { title: "THE MESSAGE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/22-the-message.png", description: "Description for Card 22." },
+      { title: "THE SPIRAL", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/23-the-spiral.png", description: "Description for Card 23." },
+      { title: "THE HAUNTED GARDEN", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/24-the-haunted-garden.png", description: "Description for Card 24." },
+      { title: "THE STRANGER IN THE WOODS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/25-the-stranger-in-the-woods.png", description: "Description for Card 25." },
+      { title: "THE MAGICIAN'S ASSISTANT", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/26-the-magicians-assistant.png", description: "Description for Card 26." },
+      { title: "THE BIGGEST DOG IN TOWN", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/27-the-biggest-dog-in-town.png", description: "Description for Card 27." },
+      { title: "THE ASTRONAUTS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/28-the-astronauts.png", description: "Description for Card 28." },
+      { title: "THE PASSENGER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/29-the-passenger.png", description: "Description for Card 29." },
+      { title: "THE DANCER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/30-the-dancer.png", description: "Description for Card 30." },
+      { title: "THE SEEKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/31-the-seeker.png", description: "Description for Card 31." },
+      { title: "THE WATCHER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/32-the-watcher.png", description: "Description for Card 32." },
+      { title: "THE CEPHALOPHORE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/33-the-cephalophore.png", description: "Description for Card 33." },
+      { title: "THE COWARD", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/34-the-coward.png", description: "Description for Card 34." },
+      { title: "THE MAD KING", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/35-the-mad-king.png", description: "Description for Card 35." },
+      { title: "THE MAKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/36-the-maker.png", description: "Description for Card 36." }
+];
+const grid = document.getElementById("oracle36-grid");
+const revealAllBtn = document.getElementById("oracle36-reveal-all");
+const resetBtn = document.getElementById("oracle36-reset");
+let drawnCards = new Array();
+let revealedState = new Array(false, false, false);
+function drawUniqueThree(cards) {
+const copy = cards.slice();
+for (let i = copy.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const temp = copy[i];
+copy[i] = copy[j];
+copy[j] = temp;
+}
+return copy.slice(0, 3);
+}
+function startNewSpread() {
+drawnCards = drawUniqueThree(deck);
+revealedState = new Array(false, false, false);
+renderBoard();
+}
+function revealSingleCard(index) {
+if (revealedState[index]) return;
+revealedState[index] = true;
+renderBoard();
+}
+function revealAllCards() {
+revealedState = new Array(true, true, true);
+renderBoard();
+}
+function createFallbackBack() {
+const fallback = document.createElement("div");
+fallback.className = "oracle36-back-fallback";
+fallback.innerHTML = '✦ ✧ ✦Click to Reveal';
+return fallback;
+}
+function renderBoard() {
+grid.innerHTML = "";
+drawnCards.forEach(function (card, index) {
+const isRevealed = revealedState[index];
+const article = document.createElement("article");
+article.className = "oracle36-card " + (isRevealed ? "oracle36-card--revealed" : "oracle36-card--facedown");
+const pos = document.createElement("div");
+pos.className = "oracle36-pos";
+pos.textContent = positions[index] || "Card " + (index + 1);
+article.appendChild(pos);
+if (!isRevealed) {
+article.setAttribute("role", "button");
+article.setAttribute("tabindex", "0");
+article.addEventListener("click", function () { revealSingleCard(index); });
+article.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") {
+e.preventDefault();
+revealSingleCard(index);
+}
+});
+if (cardBackImage) {
+const backImg = document.createElement("img");
+backImg.className = "oracle36-img";
+backImg.src = cardBackImage;
+backImg.alt = "Face-down oracle card";
+backImg.onerror = function () { backImg.replaceWith(createFallbackBack()); };
+article.appendChild(backImg);
+} else {
+article.appendChild(createFallbackBack());
+}
+} else {
+if (card.image) {
+const img = document.createElement("img");
+img.className = "oracle36-img";
+img.src = card.image;
+img.alt = card.title;
+article.appendChild(img);
+}
+const title = document.createElement("h3");
+title.className = "oracle36-title";
+title.textContent = card.title;
+article.appendChild(title);
+const desc = document.createElement("p");
+desc.className = "oracle36-desc";
+desc.textContent = card.description;
+article.appendChild(desc);
+}
+grid.appendChild(article);
+});
+revealAllBtn.disabled = revealedState.every(Boolean);
+revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
+}
+revealAllBtn.addEventListener("click", revealAllCards);
+resetBtn.addEventListener("click", startNewSpread);
+startNewSpread();
+})();
