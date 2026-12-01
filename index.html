@@ -219,10 +219,19 @@ copy[j] = temp;
 return copy.slice(0, 3);
 }
 function startNewSpread() {
-drawnCards = drawUniqueThree(deck);
-revealedState = new Array(false, false, false);
-renderBoard();
-}
+      drawnCards = drawUniqueThree(deck);
+      revealedState = new Array(false, false, false);
+
+      // Preload the 3 drawn card images so flipping feels instantaneous
+      drawnCards.forEach(function (card) {
+        if (card.image) {
+          const preloadImg = new Image();
+          preloadImg.src = card.image;
+        }
+      });
+
+      renderBoard();
+    }
 function revealSingleCard(index) {
 if (revealedState[index]) return;
 revealedState[index] = true;
@@ -290,8 +299,7 @@ grid.appendChild(article);
 
     revealAllBtn.addEventListener("click", revealAllCards);
     resetBtn.addEventListener("click", startNewSpread);
-    startNewSpread(drawnCards.forEach(c => { const img = new Image(); img.src = c.image; }););
-  })();
+    startNewSpread();
   </script>
 </body>
 </html>
