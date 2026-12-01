@@ -207,9 +207,9 @@ const isRevealed = revealedState[index];
 const article = document.createElement("article");
 article.className = "oracle36-card " + (isRevealed ? "oracle36-card--revealed" : "oracle36-card--facedown");
 const pos = document.createElement("div");
-pos.className = "oracle36-pos";
-pos.textContent = positions[index] || "Card " + (index + 1);
-article.appendChild(pos);
+        pos.className = "oracle36-pos";
+        pos.textContent = positions[index] || "Card " + (index + 1);
+        article.appendChild(pos);
 if (!isRevealed) {
 article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
@@ -248,14 +248,16 @@ desc.textContent = card.description;
 article.appendChild(desc);
 }
 grid.appendChild(article);
-});
-revealAllBtn.disabled = revealedState.every(Boolean);
-revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
-}
-revealAllBtn.addEventListener("click", revealAllCards);
-resetBtn.addEventListener("click", startNewSpread);
-startNewSpread();
-})();
-</script>
+      });
+
+      revealAllBtn.disabled = revealedState.every(Boolean);
+      revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
+    }
+
+    revealAllBtn.addEventListener("click", revealAllCards);
+    resetBtn.addEventListener("click", startNewSpread);
+    startNewSpread();
+  })();
+  </script>
 </body>
 </html>
