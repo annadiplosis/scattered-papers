@@ -68,15 +68,6 @@
       transform: translateY(-4px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
-    .oracle36-pos {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.65;
-      margin-bottom: 0.6rem;
-      font-weight: 600;
-      text-align: center;
-    }
     .oracle36-img {
       width: 100%;
       height: auto;
@@ -122,7 +113,7 @@
     // 2. CUSTOMIZE YOUR 3 SPREAD POSITIONS
     const positions = [
       "Card 1",
-      "Card 2,
+      "Card 2",
       "Card 3"
     ];
 
@@ -206,10 +197,6 @@ drawnCards.forEach(function (card, index) {
 const isRevealed = revealedState[index];
 const article = document.createElement("article");
 article.className = "oracle36-card " + (isRevealed ? "oracle36-card--revealed" : "oracle36-card--facedown");
-const pos = document.createElement("div");
-        pos.className = "oracle36-pos";
-        pos.textContent = positions[index] || "Card " + (index + 1);
-        article.appendChild(pos);
 if (!isRevealed) {
 article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
