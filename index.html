@@ -209,8 +209,6 @@ return copy.slice(0, 3);
 function startNewSpread() {
       drawnCards = drawUniqueThree(deck);
       revealedState = new Array(false, false, false);
-
-      // Preload the 3 drawn card images so flipping feels instantaneous
       drawnCards.forEach(function (card) {
         if (card.image) {
           const preloadImg = new Image();
